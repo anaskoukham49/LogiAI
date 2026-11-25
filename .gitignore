@@ -5,5 +5,8 @@ __pycache__/
 .env
 data/*.csv
 models/
+dist/
+build/
+*.egg-info/
 
 payload.json

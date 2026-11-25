@@ -40,3 +40,24 @@
 Répondre 503 ou refuser de démarrer ? Qu'est-ce que chaque option fait perdre ?
 
 ## 7. Lien de la pull request
+
+---
+
+# Compte rendu : Atelier 6 — Faire de LogiAI un package
+
+## Étape 1 · Constater le problème
+- Phrase de synthèse : « Pour utiliser LogiAI, mon collègue doit se placer dans le dossier du projet, installer les dépendances manuellement et lancer Python depuis ce répertoire, car `logiai` n'est pas installé dans l'environnement Python. »
+
+## Étape 4 · Commande `logiai-predict` et test `pluie_mm = 500`
+- **Que répond la commande ?** `logiai-predict` accepte `pluie_mm = 500` sans erreur et affiche une probabilité de retard (avec statut `ALERTE` ou `OK`).
+- **Que répond l'API ?** `POST /v1/predict` renvoie une erreur HTTP `422 Unprocessable Entity`.
+- **Pourquoi ?** L'API valide les entrées via le schéma Pydantic `Livraison` (`logiai/api/schemas.py`), qui impose `0 <= pluie_mm <= 200`. La commande CLI appelle directement `Predictor.predict(livraison)` sur le JSON lu, sans passer par la validation Pydantic.
+
+## Étape 5 · Livraison par wheel (`LOGIAI_HOME`)
+- **Premier lancement dans un environnement vide (sans `LOGIAI_HOME`) :** échoue avec `FileNotFoundError` sur `models/model.joblib` (par défaut `ROOT = Path.cwd()`, et le dossier temporaire ne contient pas `models/`). *(Coller le message exact obtenu lors de l'exécution locale.)*
+- **Deuxième lancement (avec `LOGIAI_HOME` pointant vers le projet) :** affiche `Probabilité de retard : ... % (...) (seuil : 0.4)`. *(Coller la sortie exacte obtenue lors de l'exécution locale.)*
+
+## Étape 6 · Package dans l'image Docker
+- **Chemin de `logiai.__file__` dans le conteneur :** `/usr/local/lib/python3.11/site-packages/logiai/__init__.py` *(à confirmer par `docker compose exec api python -c "import logiai; print(logiai.__file__)"`)*.
+- **Contenu de `/app` :** `data/`, `models/` et `requirements.txt`, sans le dossier source `logiai/`.
+
