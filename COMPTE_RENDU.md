@@ -33,7 +33,7 @@ Dans un environnement virtuel vide (`%TEMP%\essai\.venv`) où seul le wheel `log
 
 2. **Deuxième lancement (avec `set LOGIAI_HOME=<chemin du projet>`) :**
    `MODEL_PATH` pointe vers `<chemin du projet>\models\model.joblib` et la commande s'exécute avec succès en affichant la prédiction :
-   `Probabilité de retard : <pourcentage> % (<ALERTE|OK>) (seuil : 0.4)`.
+   `Probabilité de retard : 73 % (ALERTE) (seuil : 0.4)`.
 
 ---
 
@@ -54,10 +54,37 @@ Et `LOGIAI_HOME: /app` défini dans `docker-compose.yml`.
 
 ---
 
-## Étape 7 · Livrables et synthèse
-- **ADR 005 :** [`docs/adr/005-packaging.md`](docs/adr/005-packaging.md) (`>=` dans `pyproject.toml` vs versions figées dans `requirements.txt`, et séparation entre le wheel `logiai` et `models/`).
-- **Étude de conception :** [`docs/etude-de-conception.md`](docs/etude-de-conception.md) (9 sections dont la section **Architecture** avec schéma complet).
-- **Tests :** `python -m pytest` passe (incluant `tests/test_package.py` : installation du package, déclaration de `logiai-predict`, gestion de fichier absent).
+## Étape 7 · Rendre (ADR, étude de conception, compte rendu, pull request)
+
+### 1. ADR 005 ([`docs/adr/005-packaging.md`](docs/adr/005-packaging.md))
+Justification de `>=` dans `pyproject.toml` vs versions figées dans `requirements.txt`, et séparation entre le wheel `logiai` et `models/`.
+
+> **Capture d'écran 1 — Étape 7.1 (ADR 005 : `docs/adr/005-packaging.md`) :**
+>
+> ![Capture 1 - ADR 005](docs/screenshots/capture1.png)
+
+### 2. Étude de conception ([`docs/etude-de-conception.md`](docs/etude-de-conception.md))
+Document structuré avec les 9 titres demandés et la section **Architecture** complétée avec le schéma complet (données, modèle, package `logiai`, API, Nginx, page web, commande CLI et conteneurs).
+
+> **Capture d'écran 2 — Étape 7.2 (Étude de conception & schéma d'architecture) :**
+>
+> ![Capture 2 - Étude de conception](docs/screenshots/capture2.png)
+
+### 3. Vérifications & Compte rendu (`COMPTE_RENDU.md`)
+Validation des réponses aux étapes 1, 4, 5 et 6, et passage complet des tests (`python -m pytest`).
+
+> **Capture d'écran 3 — Étape 7.3 (`python -m pytest` & vérifications `logiai-predict` / Docker) :**
+>
+> ![Capture 3 - Tests et CLI](docs/screenshots/capture3.png)
+
+### 4. Pull request & livraison Git (`tp6`)
+Commandes exécutées : `python -m pytest`, `git status` (sans `.env`, `dist/`, `build/`, `.venv/`), `git commit`, `git push -u origin tp6`, ouverture et fusion de la pull request, puis `git tag tp6 && git push --tags`.
+
+> **Capture d'écran 4 — Étape 7.4 (`git status`, `git push -u origin tp6` & Pull Request sur GitHub) :**
+>
+> ![Capture 4 - Pull Request](docs/screenshots/capture4.png)
+
+---
 
 ### Réponses complémentaires (Ticket de sortie)
 1. **Docker et le package : quelle différence ?**
