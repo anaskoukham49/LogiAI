@@ -1,6 +1,6 @@
 # Compte rendu — Atelier 6 : Faire de LogiAI un package
 
-**Noms :** ............................  **Groupe :** ........
+**Noms :** Koukham Anas  **Groupe :** G3
 
 ---
 
